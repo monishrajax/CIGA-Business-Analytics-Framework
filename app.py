@@ -16,6 +16,7 @@ import os
 import sys
 import time
 from functools import wraps
+from typing import Optional
 
 from flask import Flask, jsonify, render_template, request
 
@@ -37,7 +38,7 @@ app = Flask(__name__)
 app.config["JSON_SORT_KEYS"] = False
 
 # ── Globals ───────────────────────────────────────────────────────────────────
-_analyzer: CustomerIntentGapAnalyzer | None = None
+_analyzer: Optional[CustomerIntentGapAnalyzer] = None
 _load_error: str = ""
 
 
@@ -191,7 +192,7 @@ def api_reload():
 
 if __name__ == "__main__":
     bootstrap()
-    port = int(os.environ.get("PORT", 8080))
+    port = int(os.environ.get("PORT", 8126))
     debug = os.environ.get("FLASK_DEBUG", "0") == "1"
     logger.info("Starting CIGA server on http://127.0.0.1:%d", port)
     app.run(host="0.0.0.0", port=port, debug=debug)

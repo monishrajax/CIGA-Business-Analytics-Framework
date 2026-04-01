@@ -73,7 +73,7 @@ def main():
     parser = argparse.ArgumentParser(description="CIGA Launcher")
     parser.add_argument("--no-web",   action="store_true", help="Skip web server")
     parser.add_argument("--force",    action="store_true", help="Force re-download data")
-    parser.add_argument("--port",     type=int, default=8080,  help="Web server port")
+    parser.add_argument("--port",     type=int, default=8181,  help="Web server port")
     parser.add_argument("--no-browser", action="store_true", help="Don't auto-open browser")
     args = parser.parse_args()
 

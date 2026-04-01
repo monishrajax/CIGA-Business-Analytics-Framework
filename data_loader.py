@@ -3,7 +3,7 @@ CIGA - Customer Intent Gap Analyzer
 ====================================
 Data Loader Module
 Course: Big Data Computing for Business Analytics (MGT1062)
-Team: Thejesh - 23MIA1033
+Team: Thejesh - 23MIA1033, Monish Raja - 23MIA1085
 
 Handles Kaggle dataset download, chunked loading (Big Data approach),
 preprocessing, and caching for fast repeated runs.
@@ -152,10 +152,17 @@ def get_data(force_reload: bool = False) -> pd.DataFrame:
 
     if not force_reload and os.path.exists(CACHE_FILE):
         logger.info("Loading cached data from %s …", CACHE_FILE)
-        with open(CACHE_FILE, "rb") as fh:
-            df = pickle.load(fh)
-        logger.info("Cache loaded: %d rows.", len(df))
-        return df
+        try:
+            with open(CACHE_FILE, "rb") as fh:
+                df = pickle.load(fh)
+            logger.info("Cache loaded: %d rows.", len(df))
+            return df
+        except Exception as exc:
+            # Cache can become unreadable across NumPy/Pandas versions.
+            logger.warning(
+                "Cache load failed (%s). Rebuilding dataset with --force behavior.",
+                exc,
+            )
 
     data_path = download_dataset()
     df = load_raw(data_path)
