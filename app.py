@@ -3,7 +3,7 @@ CIGA - Customer Intent Gap Analyzer
 ====================================
 Flask Web Application — API + Dashboard Server
 Course: Big Data Computing for Business Analytics (MGT1062)
-Team: Thejesh - 23MIA1033
+Team: Thejesh & Monish Raja
 
 Run:
     python app.py

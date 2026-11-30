@@ -3,7 +3,7 @@ CIGA — Customer Intent Gap Analyzer
 ====================================
 Startup Script — Run this file to launch everything.
 Course: Big Data Computing for Business Analytics (MGT1062)
-Team: Thejesh - 23MIA1033
+Team: Thejesh & Monish Raja
 
 Usage:
     python run.py              # Download data, process, start web server
